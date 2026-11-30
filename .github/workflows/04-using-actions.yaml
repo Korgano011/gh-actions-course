@@ -19,4 +19,4 @@ jobs:
     # 0. Checkout the code from the repository
     # 1. Install deps of our next application
     # 2. Execute aotomated tests
-    
+    # 3. bru
