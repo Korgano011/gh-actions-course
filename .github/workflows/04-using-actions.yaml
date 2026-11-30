@@ -8,9 +8,9 @@ jobs:
         runs-on: ubuntu-latest
         steps:
             - name: Checkout Code
-              uses: actions/checkout@v4
+              uses: actions/checkout@v5
             - name: Setup Node
-              uses: actions/setup-node@v3
+              uses: actions/setup-node@v4
               with:
                 node-version: 22
             - name: Install Dependencies
@@ -19,4 +19,4 @@ jobs:
     # 0. Checkout the code from the repository
     # 1. Install deps of our next application
     # 2. Execute aotomated tests
-    # 3. bru
+    
