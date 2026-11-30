@@ -1,3 +1,4 @@
+
 name: 04 - Using Actions
 
 on:
@@ -6,13 +7,15 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+
     steps:
+      # 0. Checkout the code from the repository
       - name: Checkout Code
         uses: actions/checkout@v4
 
+      # 1. Print folders
       - name: Printing Folders
         run: ls
 
-      # 0. Checkout the code from the repository
-      # 1. Install dependencies of our React application
-      # 2. Execute automated tests
+      # 2. Install deps of our React application
+      # 3. Execute automated tests
