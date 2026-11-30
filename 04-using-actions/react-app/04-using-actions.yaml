@@ -1,0 +1,14 @@
+name : 04 - Using Actions
+
+on:
+  push:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        run: echo "This is the checkout code"
+      - name: Printing Folders
+        run: echo "The folders are now being printed"
+
