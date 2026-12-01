@@ -19,5 +19,7 @@ jobs:
               run: npm ci
             - name: Run Unit Tests
               run: npm run test
+            - name: Print something just for fun
+              run: echo "The Princess of Poker wants to give you a kiss"
               
   
