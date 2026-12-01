@@ -1,13 +1,13 @@
 name: 05 - 1 - Event Filters and Activity Types
 
 on:
-    push:
-        branches:
-            - pr-test-1
-
     pull_request:
-        types: [opened, synchronize]
-            
+        types: 
+            - opened
+            - synchronize
+        branches:
+        - main
+
 jobs:
     echo:
         runs-on: ubuntu-latest
