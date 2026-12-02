@@ -50,4 +50,3 @@ jobs:
           run: |
             echo "Workflow env: $MY_WORKFLOW_VAR"
             echo "Overwritten env: $MY_OVERWRITTEN_VAR"
-# second try
