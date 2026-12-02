@@ -1,33 +1,21 @@
 name: 06 - Contexts
 
-on: 
-  workflow_dispatch: 
-    inputs:
-      debug:
-        type: boolean
-        default: false
-
-run-name: "06 - Contexts | DEBUG - ${{ inputs.debug }}"
-
-env:
-    MY_WORKFLOW_VAR: 'workflow'
-    MY_OVERWRITTEN_VAR: 'workflow'
-
+on: push
+  
 jobs:
     echo-data:
         runs-on: ubuntu-latest
         steps:
             - name: Display Information
               run: |
-                echo "Event name: <retrieve the event name here>"
-                echo "Ref: <retrieve the ref here>"
-                echo "SHA: <retrieve the commit sha here>"
-                echo "Actor: <retrieve the actor name here>"
-                echo "Workflow: <retrieve the workflow name here>"
-                echo "Run ID: <retrieve the run ID here>"
-                echo "Run number: <retrieve the run number here>"
+                echo "Event name: ${{ github.event_name }}"
+                echo "Ref: ${{ github.ref }}"
+                echo "SHA: ${{ github.sha }}"
+                echo "Actor: ${{ github.actor }}"
+                echo "Workflow: ${{ github.workflow }}>"
+                echo "Run ID: ${{ github.run_id }}"
+                echo "Run number: ${{ github.run_number }}"
             - name: Retrieve Variable
               run: |
-                echo "Variable is  ${{ runner.os }}"
-                echo "Workflow env: <retrieve the value of the MY_WORKFLOW_VAR env variable here>"
-                echo "Overwritten env: <retrieve the value of the MY_OVERWRITTEN_VAR env variable here>"
+                echo "Variable value: ${{ vars.MY_VAR }}"
+                
