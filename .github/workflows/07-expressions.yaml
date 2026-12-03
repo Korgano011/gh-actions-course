@@ -22,5 +22,5 @@ jobs:
           - name: '[debug] Print when triggered from main'
             if: ${{ inputs.debug && github.ref == 'refs/head/main' }}
             run: echo "I was trggered from main"
-          - name: Grteeting
+          - name: Greeting
             run: echo "Hello world"
