@@ -20,11 +20,11 @@ jobs:
                 STEP_VAR: "I am a step env var"
                 step_var2: "I am another step var"
               run: |
-                echo "The step env var is ${{ env.STEP_VAR }}"
-                echo "Step env var 2 is ${{ env.step_var2 }}"
-                echo "The job level var is ${{ env.JOB_VAR }}"
-                echo "The workflow var is ${{ env.WORKFLOW_VAR }}"
-                echo "The overwritten var is ${{ env.OVERWRITTEN }}"
+                echo "The step env var is: ${{ env.STEP_VAR }}"
+                echo "Step env var 2 is: ${{ env.step_var2 }}"
+                echo "The job level var is: ${{ env.JOB_VAR }}"
+                echo "The workflow var is: ${{ env.WORKFLOW_VAR }}"
+                echo "The overwritten var is: ${{ env.OVERWRITTEN }}"
             - name: Overwrite job Variable
               env:
                 OVERWRITTEN: "I have been overwritten at the step level"
