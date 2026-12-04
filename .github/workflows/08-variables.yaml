@@ -41,7 +41,7 @@ jobs:
     echo-prod:
         runs-on: ubuntu-latest
         environment: prod
-      steps: 
+        steps: 
           - name: Print Prod Variables
             run: |
                 echo "Org var: ${{ vars.ORG_VAR }}"
