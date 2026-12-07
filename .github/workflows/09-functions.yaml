@@ -2,7 +2,7 @@ name: 09 - Using Functions
 
 on:
     pull_request:
-    workflow-dispatch:
+    workflow_dispatch:
 
 jobs:
     echo1:
