@@ -1,0 +1,21 @@
+name: 09 - Using Functions
+
+on:
+    pull_request:
+    workflow-dispatch:
+
+jobs:
+    echo1:
+        runs-on: ubuntu-latest
+        steps:
+            - name: Failing step
+              run: |
+                echo "Whatever goes here"
+            - name: I will be skipped
+              run: echo "I will print if the previos steps succeed."
+            - name: I will execute
+              run: echo "I will print if any previos step fails."
+            - name: I will execute
+              run: echo "I will always print, except when the workflow is canceled."
+            - name: I will execute when canceled
+              run: echo "Whatever goes here."

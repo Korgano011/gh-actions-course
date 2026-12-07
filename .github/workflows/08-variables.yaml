@@ -54,4 +54,8 @@ jobs:
           - name: Print Undefined Variables
             run: |
                 echo "Org var: ${{ env.UNDEFINED_VAR_WITH_DEFAULT }}"
+<<<<<<< HEAD
                 
+=======
+                
+>>>>>>> e378f1ce (First function push)
