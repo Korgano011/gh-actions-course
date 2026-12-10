@@ -21,7 +21,10 @@ jobs:
             - name: Print PR title
               run: echo "PR title"
             - name: Print PR labels
-              run: echo "PR labels"
+              run: | 
+                cat << EOF
+                ${{ toJSON(github.event.pull_request.labels) }}
+                EOF
             - name: Bug Step
               run: echo "I am a bug fix"
             - name: Sleep for 20 seconds
