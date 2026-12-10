@@ -1,61 +1,25 @@
-name: 08 - Using Varables
+name: 09 - Using Functions
 
-env:
-    WORKFLOW_VAR: "I am a workflow env var"
-    OVERWRITTEN: "I will be overwritten"
-    UNDEFINED_VAR_WITH_DEFAULT: ${{ vars.UNDEFINED_VAR || 'default value' }}
-
-on:
-    
+on: 
+    pull_request:
     workflow_dispatch:
 
 jobs:
-    echo:
+    echo1:
         runs-on: ubuntu-latest
-        env:
-            JOB_VAR: "I am a job env var"
-            OVERWRITTEN: "I have been overwritten at the job level"
         steps:
-            - name: Print Env Variables
-              env:
-                STEP_VAR: "I am a step env var"
-                step_var2: "I am another step env var"
-              run: |
-                echo "Step env var is: ${{ env.STEP_VAR }}"
-                echo "Step env var 2 is: ${{ env.step_var2 }}"
-                echo "Job env var is: ${{ env.JOB_VAR }}"
-                echo "Workflow var is: ${{ env.WORKFLOW_VAR }}"
-                echo "Overwritten is: ${{ env.OVERWRITTEN }}"
-            - name: Overwrite job Variable
-              env:
-                OVERWRITTEN: "I have been overwritten at the step level"
-              run: echo "Step env var is - ${{ env.OVERWRITTEN }}"
-    echo2:
-      runs-on: ubuntu-latest
-      steps: 
-          - name: Print Variables
-            run: |
-                echo "Org var: ${{ vars.ORG_VAR }}"
-                echo "Org overwritten var: ${{ vars.OVERWRITTEN_VAR }}"
-                echo "Repo var: ${{ vars.REPOSITORY_VAR }}"
-    echo-prod:
-        runs-on: ubuntu-latest
-        environment: prod
-        steps: 
-          - name: Print Prod Variables
-            run: |
-                echo "Org var: ${{ vars.ORG_VAR }}"
-                echo "Org overwritten var: ${{ vars.OVERWRITTEN_VAR }}"
-                echo "Repo var: ${{ vars.REPOSITORY_VAR }}"
-                echo "Environment var: ${{ vars.TARGET_VAR }}"
-    echo-undefined:
-        runs-on: ubuntu-latest
-        steps: 
-          - name: Print Undefined Variables
-            run: |
-                echo "Org var: ${{ env.UNDEFINED_VAR_WITH_DEFAULT }}"
-<<<<<<< HEAD
-                
-=======
-                
->>>>>>> e378f1ce (First function push)
+            - name: Failing step
+              run: exit 1
+            - name: I will be skipped
+              if: ${{ success()}}
+              run: echo "I will print if previous steps succeed."
+            - name: I will execute
+              if: ${{ failure() }}
+              run: echo "I will print if any previos step fails."
+            - name: I will execute
+              if: ${{ !cancelled() }}
+              run: echo "I will always print, except when the workflow is canceled."
+            - name: I will execute when canceled
+              if: ${{ cancelled() }}
+              run: echo "I will print if the workflow has been canceled."
+            
