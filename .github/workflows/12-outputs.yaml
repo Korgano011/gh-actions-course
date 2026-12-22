@@ -39,3 +39,4 @@ jobs:
               run: echo "Deploying"
             - name: Print Outputs
               run: echo "output1 is ${{ steps.build.outputs.output1 }}"
+              #git 
