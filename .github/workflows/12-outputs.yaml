@@ -16,6 +16,7 @@ jobs:
             build-status: ${{ steps.build.outputs.status }}
             output1: ${{ steps.build.outputs.output1 }}
             output2: ${{ steps.build.outputs.output2 }}
+
         steps:
             - name: Print GITHUB_OUTPUT path
               run: echo "$GITHUB_OUTPUT"
@@ -38,5 +39,6 @@ jobs:
             - name: Deploy
               run: echo "Deploying"
             - name: Print Outputs
-              run: echo "output1 is ${{ steps.build.outputs.output1 }}"
-              #git 
+              run: |
+                echo "Output1 ${{ needs.build.outputs.output1 }}"
+             
