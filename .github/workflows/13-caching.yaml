@@ -30,13 +30,18 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Setup Node
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v3
         with:
           node-version: ${{ inputs.node-version }}
-          cache: npm
-          cache-dependency-path: 13-caching/react-app/package-lock.json
-
+      - name: Download cached Dependencies
+        uses: actions/cache@v3
+        if: ${{ inputs.use-cache }}
+        id: cache
+        with:
+          path: 13-caching/react-app/mode_modules
+          key: deps-node-modules-${{ hashfiles('13-caching/react-app/package-lock.json') }}
       - name: Install Dependencies
+        if: steps.cache.outputs.cache-hit != 'true'
         run: npm ci
 
       - name: Testing
